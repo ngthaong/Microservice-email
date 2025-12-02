@@ -2,9 +2,13 @@ from flask import Flask, request, jsonify
 import os
 import smtplib
 from email.message import EmailMessage
+from dotenv import load_dotenv
 
-EMAIL_ADDRESS = 'cs361tranhoan'
-EMAIL_PASSWORD = 'edis cihs qhzr oqen'
+# Load environment variables
+load_dotenv()
+
+EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS', '')
+EMAIL_PASSWORD = os.getenv('EMAIL_PASSWORD', '')
 
 SMTP_ERROR_CODES = {
     211: "System status, or system help reply.",
@@ -101,4 +105,5 @@ def get_user(user_email):
     return jsonify(response), 200
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8080,debug=True)
+    port = int(os.getenv('PORT', 8080))
+    app.run(host="0.0.0.0", port=port, debug=False)
